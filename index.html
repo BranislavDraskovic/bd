@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branislav Drašković | Lična prezentacija</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Branislav Drašković</a>
+            <nav>
+                <ul>
+                    <li><a href="biografija.html">Biografija</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="muzika.html">Muzika</a></li>
+                    <li><a href="sport.html">Sport</a></li>
+                    <li><a href="life.html">Life</a></li>
+                    <li><a href="en/index.html" style="font-weight: 700; color: var(--accent);">EN</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="hero-content">
+                <span class="page-tag">Prof. dr Branislav Drašković</span>
+                <h1>Nauka, priroda, muzika i svakodnevne priče na jednom mjestu.</h1>
+                <p>Prostor posvećen mom profesionalnom radu u oblasti fizičke geografije i GIS-a, ali i strastima van univerziteta — od zvuka osamdesetih i devedesetih do sporta i putovanja.</p>
+                <a href="biografija.html" class="btn">Pročitaj biografiju</a>
+            </div>
+            <div class="profile-photo-wrapper">
+                <!-- Kada ubacite sliku profil.jpg u folder, ona će se automatski prikazati umjesto inicijala -->
+                <img src="profil.jpg" alt="Branislav Drašković" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="profile-initials" style="display:none;">BD</span>
+            </div>
+        </div>
+
+        <section>
+            <div class="section-header">
+                <h2>Izdvojeno iz rubrika</h2>
+                <a href="blog.html" class="card-link">Svi tekstovi →</a>
+            </div>
+            <div class="grid-3">
+                <article class="card">
+                    <div>
+                        <div class="card-meta">Muzika</div>
+                        <h3>Zašto se uvijek vraćamo zvuku osamdesetih i devedesetih?</h3>
+                        <p>Kratak osvrt na zlatnu eru albuma, sintisajzera, gitarskih rifova i produkcije koja je definisala generacije.</p>
+                    </div>
+                    <a href="clanak.html" class="card-link">Pročitaj tekst →</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <div class="card-meta">Sport</div>
+                        <h3>Umjetnost fokusa: Zašto je snooker najzahtjevnija mentalna igra</h3>
+                        <p>Analiza strpljenja, preciznosti i taktičkog nadmudrivanja za zelenim stolom.</p>
+                    </div>
+                    <a href="sport.html" class="card-link">Otvori rubriku Sport →</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <div class="card-meta">Life</div>
+                        <h3>Sloboda na četiri točka: Planiranje putovanja van utabanih staza</h3>
+                        <p>Razmišljanja o sporom putovanju, boravku u prirodi i organizaciji avantura koje pune baterije.</p>
+                    </div>
+                    <a href="life.html" class="card-link">Otvori rubriku Life →</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Branislav Drašković. Sva prava zadržana.</p>
+    </footer>
+
+</body>
+</html>

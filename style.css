@@ -1,0 +1,493 @@
+:root {
+    --bg-primary: #fafaf9;
+    --bg-secondary: #ffffff;
+    --text-main: #1c1917;
+    --text-muted: #57534e;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --border: #e7e5e4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    line-height: 1.75;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Navigacija */
+header {
+    position: sticky;
+    top: 0;
+    background-color: rgba(250, 250, 249, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    padding-bottom: 0.25rem;
+}
+
+nav a:hover, nav a.active {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+/* Glavni kontejner */
+main {
+    max-width: 1040px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    flex: 1;
+}
+
+/* Zaglavlje podstranica */
+.page-header {
+    padding: 4rem 0 2.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+}
+
+.page-tag {
+    display: inline-block;
+    background-color: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+}
+
+.page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+}
+
+.page-header p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 680px;
+}
+
+/* Hero sekcija sa profilnom slikom */
+.hero {
+    padding: 5rem 0 4.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+}
+
+.hero p {
+    font-size: 1.12rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 2rem;
+}
+
+.profile-photo-wrapper {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--bg-secondary);
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+    background-color: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-photo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--text-main);
+    color: #ffffff;
+    padding: 0.8rem 1.6rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: var(--accent);
+}
+
+/* Sekcije i kartice */
+section {
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+section:last-of-type {
+    border-bottom: none;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2rem;
+}
+
+.section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.75rem;
+}
+
+.card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.08);
+}
+
+.card-meta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.6rem;
+}
+
+.card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.35;
+}
+
+.card p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.card-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+.card-link:hover {
+    color: var(--accent);
+}
+
+/* Lista članaka na stranicama rubrika */
+.article-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.article-row {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color 0.2s ease;
+}
+
+.article-row:hover {
+    border-color: var(--accent);
+}
+
+.article-row h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    margin-bottom: 0.6rem;
+}
+
+.article-row p {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    max-width: 780px;
+}
+
+/* Biografija */
+.bio-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 3rem;
+}
+
+.bio-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem;
+    margin: 2rem 0 1rem;
+}
+
+.bio-text h2:first-child {
+    margin-top: 0;
+}
+
+.bio-text p {
+    margin-bottom: 1.2rem;
+}
+
+.bio-list {
+    margin: 1rem 0 1.5rem 1.25rem;
+    color: var(--text-main);
+}
+
+.bio-list li {
+    margin-bottom: 0.6rem;
+}
+
+.bio-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.bio-photo-box {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.bio-photo-box img {
+    width: 100%;
+    max-width: 240px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.bio-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+}
+
+.bio-card h3 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.bio-card ul {
+    list-style: none;
+}
+
+.bio-card li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+.bio-card li:last-child {
+    border-bottom: none;
+}
+
+/* Šablon samog članka (Article Single View) */
+.article-container {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 4rem 0 5rem;
+}
+
+.back-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+.article-header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.article-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.65rem;
+    line-height: 1.2;
+    margin: 0.75rem 0 1rem;
+}
+
+.article-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.article-body {
+    font-size: 1.08rem;
+    line-height: 1.85;
+    color: var(--text-main);
+}
+
+.article-body p {
+    margin-bottom: 1.5rem;
+}
+
+.article-body h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    margin: 2.5rem 0 1rem;
+}
+
+.article-body blockquote {
+    border-left: 3px solid var(--accent);
+    padding-left: 1.25rem;
+    margin: 2rem 0;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 1.15rem;
+}
+
+.article-image {
+    width: 100%;
+    border-radius: 12px;
+    margin: 2rem 0 0.5rem;
+    border: 1px solid var(--border);
+}
+
+.image-caption {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Footer */
+footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 1.5rem;
+    margin-top: auto;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    nav ul {
+        gap: 1.1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 3.5rem 0;
+    }
+    .hero h1, .page-header h1, .article-header h1 {
+        font-size: 2.1rem;
+    }
+    .profile-photo-wrapper {
+        width: 160px;
+        height: 160px;
+    }
+    .bio-grid {
+        grid-template-columns: 1fr;
+    }
+}
