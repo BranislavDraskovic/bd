@@ -17,7 +17,6 @@
             justify-content: space-between;
             margin-bottom: 2rem;
         }
-
         .search-bar {
             width: 100%;
             max-width: 480px;
@@ -29,26 +28,10 @@
             background-color: var(--bg-secondary);
             color: var(--text-main);
             outline: none;
-            transition: border-color 0.2s ease;
         }
-
-        .search-bar:focus {
-            border-color: var(--accent);
-        }
-
-        .counter-badge {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .top-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-            margin-bottom: 4rem;
-        }
-
+        .search-bar:focus { border-color: var(--accent); }
+        .counter-badge { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
+        .top-list { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 4rem; }
         .song-item {
             background-color: var(--bg-secondary);
             border: 1px solid var(--border);
@@ -60,18 +43,8 @@
             gap: 1.25rem;
             transition: transform 0.15s ease, border-color 0.15s ease;
         }
-
-        .song-item:hover {
-            border-color: var(--accent);
-            transform: translateX(4px);
-        }
-
-        .song-left {
-            display: flex;
-            align-items: center;
-            gap: 1.25rem;
-        }
-
+        .song-item:hover { border-color: var(--accent); transform: translateX(4px); }
+        .song-left { display: flex; align-items: center; gap: 1.25rem; }
         .rank-badge {
             font-family: 'Playfair Display', serif;
             font-size: 1.25rem;
@@ -86,26 +59,9 @@
             justify-content: center;
             flex-shrink: 0;
         }
-
-        .song-info h3 {
-            font-size: 1.06rem;
-            font-weight: 600;
-            margin-bottom: 0.15rem;
-            color: var(--text-main);
-        }
-
-        .song-meta {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-        }
-
-        .song-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            flex-shrink: 0;
-        }
-
+        .song-info h3 { font-size: 1.06rem; font-weight: 600; margin-bottom: 0.15rem; color: var(--text-main); }
+        .song-meta { font-size: 0.88rem; color: var(--text-muted); }
+        .song-actions { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
         .action-btn {
             display: inline-flex;
             align-items: center;
@@ -121,31 +77,12 @@
             white-space: nowrap;
             transition: all 0.2s ease;
         }
-
-        .yt-btn:hover {
-            background-color: #dc2626;
-            border-color: #dc2626;
-            color: #ffffff;
-        }
-
-        .wiki-btn:hover {
-            background-color: var(--accent);
-            border-color: var(--accent);
-            color: #ffffff;
-        }
-
+        .yt-btn:hover { background-color: #dc2626; border-color: #dc2626; color: #ffffff; }
+        .wiki-btn:hover { background-color: var(--accent); border-color: var(--accent); color: #ffffff; }
         @media (max-width: 680px) {
-            .song-item {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .song-actions {
-                width: 100%;
-            }
-            .action-btn {
-                flex: 1;
-                justify-content: center;
-            }
+            .song-item { flex-direction: column; align-items: flex-start; }
+            .song-actions { width: 100%; }
+            .action-btn { flex: 1; justify-content: center; }
         }
     </style>
 </head>
@@ -187,26 +124,7 @@
         <p>© 2026 Branislav Drašković. Sva prava zadržana.</p>
     </footer>
 
-    <script>
-        const pjesme = [
-            { izvodjac: "Duran Duran", naziv: "The Reflex", godina: "1984", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "Alphaville", naziv: "Forever Young", godina: "1984", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "Guns N' Roses", naziv: "Paradise City", godina: "1987", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "The Beatles", naziv: "Strawberry Fields Forever", godina: "1967", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "David Bowie", naziv: "Heroes", godina: "1977", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "Michael Jackson", naziv: "Thriller", godina: "1982", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "ABBA", naziv: "Dancing Queen", godina: "1976", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "Oasis", naziv: "D'You Know What I Mean?", godina: "1997", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "Rammstein", naziv: "Das Modell", godina: "1997", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "Edwyn Collins", naziv: "A Girl Like You", godina: "1995", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "The Beloved", naziv: "Sweet Harmony", godina: "1993", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "Nirvana", naziv: "Come as You Are", godina: "1992", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "Fine Young Cannibals", naziv: "Suspicious Minds", godina: "1986", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "Suede", naziv: "Animal Nitrate", godina: "1993", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "Queen", naziv: "Radio Ga Ga", godina: "1984", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "Men At Work", naziv: "Down Under", godina: "1982", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "OMC", naziv: "How Bizarre", godina: "1995", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "Level 42", naziv: "Lessons in Love", godina: "1986", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "Sinéad O'Connor", naziv: "Nothing Compares 2 U", godina: "1990", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "Depeche Mode", naziv: "Policy of Truth", godina: "1990", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
-            { izvodjac: "George Michael", naziv: "Father Figure", godina: "1988", youtube: "https://youtube.com", wiki: "https://wikipedia.org" },
+    <script src="pjesme.js"></script>
+</body>
+</html>
+
