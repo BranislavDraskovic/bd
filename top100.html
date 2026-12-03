@@ -6,88 +6,28 @@
     <title>Mojih Top 100 | Branislav Drašković</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <style>
-        .controls-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 2rem;
-        }
-        .search-bar {
-            width: 100%;
-            max-width: 480px;
-            padding: 0.85rem 1.2rem;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background-color: var(--bg-secondary);
-            color: var(--text-main);
-            outline: none;
-        }
+        .controls-bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+        .search-bar { width: 100%; max-width: 480px; padding: 0.85rem 1.2rem; font-family: 'Inter', sans-serif; font-size: 0.95rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-secondary); color: var(--text-main); outline: none; }
         .search-bar:focus { border-color: var(--accent); }
         .counter-badge { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
         .top-list { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 4rem; }
-        .song-item {
-            background-color: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.1rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1.25rem;
-            transition: transform 0.15s ease, border-color 0.15s ease;
-        }
+        .song-item { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; transition: 0.15s ease; }
         .song-item:hover { border-color: var(--accent); transform: translateX(4px); }
         .song-left { display: flex; align-items: center; gap: 1.25rem; }
-        .rank-badge {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--accent);
-            background-color: var(--accent-light);
-            min-width: 52px;
-            height: 48px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        .song-info h3 { font-size: 1.06rem; font-weight: 600; margin-bottom: 0.15rem; color: var(--text-main); }
+        .rank-badge { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--accent); background: var(--accent-light); min-width: 52px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .song-info h3 { font-size: 1.06rem; font-weight: 600; margin-bottom: 0.15rem; }
         .song-meta { font-size: 0.88rem; color: var(--text-muted); }
-        .song-actions { display: flex; align-items: center; gap: 0.6rem; flex-shrink: 0; }
-        .action-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            background-color: var(--bg-primary);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 0.84rem;
-            font-weight: 600;
-            padding: 0.5rem 0.9rem;
-            border-radius: 8px;
-            white-space: nowrap;
-            transition: all 0.2s ease;
-        }
-        .yt-btn:hover { background-color: #dc2626; border-color: #dc2626; color: #ffffff; }
-        .wiki-btn:hover { background-color: var(--accent); border-color: var(--accent); color: #ffffff; }
-        @media (max-width: 680px) {
-            .song-item { flex-direction: column; align-items: flex-start; }
-            .song-actions { width: 100%; }
-            .action-btn { flex: 1; justify-content: center; }
-        }
+        .song-actions { display: flex; gap: 0.6rem; flex-shrink: 0; }
+        .action-btn { display: inline-flex; align-items: center; background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-main); text-decoration: none; font-size: 0.84rem; font-weight: 600; padding: 0.5rem 0.9rem; border-radius: 8px; transition: 0.2s ease; }
+        .yt-btn:hover { background: #dc2626; border-color: #dc2626; color: #fff; }
+        .wiki-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+        @media (max-width: 680px) { .song-item { flex-direction: column; align-items: flex-start; } .song-actions { width: 100%; } .action-btn { flex: 1; justify-content: center; } }
     </style>
 </head>
 <body>
-
     <header>
         <div class="nav-container">
             <a href="index.html" class="logo">Branislav Drašković</a>
@@ -103,7 +43,6 @@
             </nav>
         </div>
     </header>
-
     <main>
         <div class="page-header">
             <a href="muzika.html" class="back-link">← Nazad na rubriku Muzika</a>
@@ -111,20 +50,161 @@
             <h1>Mojih Top 100</h1>
             <p>Lična rang-lista od 100 pjesama koje su obilježile različite epohe — sa direktnim YouTube linkovima za slušanje i informacijama sa Wikipedije.</p>
         </div>
-
         <div class="controls-bar">
             <input type="text" id="searchInput" class="search-bar" placeholder="Pretraži po izvođaču, nazivu pjesme ili godini (npr. 1984)...">
             <span id="counterBadge" class="counter-badge">Prikazano: 100 / 100</span>
         </div>
-
         <div id="topListContainer" class="top-list"></div>
     </main>
+    <footer><p>© 2026 Branislav Drašković. Sva prava zadržana.</p></footer>
+    <script>
+        const pjesme = [
+            ["Duran Duran", "The Reflex", "1984", "oDnNF5cHCdo", "The_Reflex"],
+            ["Alphaville", "Forever Young", "1984", "t1TcDHrkQYg", "Forever_Young_(Alphaville_song)"],
+            ["Guns N' Roses", "Paradise City", "1987", "Rbm6GXllBiw", "Paradise_City"],
+            ["The Beatles", "Strawberry Fields Forever", "1967", "8UQK-UcRezE", "https://wikipedia.org"],
+            ["David Bowie", "Heroes", "1977", "YYjBQKIOb-w", "Heroes_(David_Bowie_song)"],
+            ["Michael Jackson", "Thriller", "1982", "jQ_ExkfcBao", "https://wikipedia.org"],
+            ["ABBA", "Dancing Queen", "1976", "xFrGuyw1V8s", "Dancing_Queen"],
+            ["Oasis", "D'You Know What I Mean?", "1997", "iiVcO7m8blU", "D'You_Know_What_I_Mean%3f"],
+            ["Rammstein", "Das Modell", "1997", "jwzWjDUiV8w", "Das_Model"],
+            ["Edwyn Collins", "A Girl Like You", "1995", "2rqCJdutB8I", "A_Girl_Like_You_(Edwyn_Collins_song)"],
+            ["The Beloved", "Sweet Harmony", "1993", "8-AcuIOFmIs", "Sweet_Harmony"],
+            ["Nirvana", "Come as You Are", "1992", "vabnZ9-ex7o", "Come_as_You_Are_(Nirvana_song)"],
+            ["Fine Young Cannibals", "Suspicious Minds", "1986", "Q2aha4uEpEQ", "Fine_Young_Cannibals"],
+            ["Suede", "Animal Nitrate", "1993", "i7mEB2wnDLQ", "Animal_Nitrate"],
+            ["Queen", "Radio Ga Ga", "1984", "azdwsXLmrHE", "Radio_Ga_Ga"],
+            ["Men At Work", "Down Under", "1982", "MeG-hNXXy6I", "Down_Under_(song)"],
+            ["OMC", "How Bizarre", "1995", "C2cMG33mWVYo", "How_Bizarre_(song)"],
+            ["Level 42", "Lessons in Love", "1986", "gt7mtdLha-c", "Lessons_in_Love_(song)"],
+            ["Sinéad O'Connor", "Nothing Compares 2 U", "1990", "auUPqxI1vqg", "Nothing_Compares_2_U"],
+            ["Depeche Mode", "Policy of Truth", "1990", "M2VBmHOYpV8", "Policy_of_Truth"],
+            ["George Michael", "Father Figure", "1988", "udtByWgt1Mk", "Father_Figure_(song)"],
+            ["The Cars", "Drive", "1984", "xuZA6qiJVfU", "Drive_(The_Cars_song)"],
+            ["Billy Idol", "Flesh for Fantasy", "1984", "dw1oM7LBbxE", "Rebel_Yell_(album)"],
+            ["The Cult", "Sun King", "1989", "pG5sZJdBJR4", "Sonic_Temple"],
+            ["Terence Trent D'Arby", "Sign Your Name", "1987", "dluHzQhLcME", "Sign_Your_Name"],
+            ["The Human League", "Don't You Want Me", "1981", "uPudE8nDog0", "Don't_You_Want_Me"],
+            ["The Power Station", "Get It On (Bang a Gong)", "1985", "O2vHbXI2p4k", "The_Power_Station_(album)"],
+            ["Blur", "Girls & Boys", "1994", "WDswiT87oo8", "Girls_&_Boys_(Blur_song)"],
+            ["Franz Ferdinand", "Take Me Out", "2004", "GhCXAiNz9Jo", "Take_Me_Out_(song)"],
+            ["Fleetwood Mac", "Big Love", "1987", "QF6xU70O73c", "Big_Love_(Fleetwood_Mac_song)"],
+            ["Spandau Ballet", "Gold", "1983", "ntG50eXbBtc", "Gold_(Spandau_Ballet_song)"],
+            ["Bon Jovi", "Wanted Dead or Alive", "1987", "SRvCvsRp5ho", "Wanted_Dead_or_Alive_(Bon_Jovi_song)"],
+            ["Manic Street Preachers", "Motorcycle Emptiness", "1992", "gavcjNniIvk", "Motorcycle_Emptiness"],
+            ["Bronski Beat", "Smalltown Boy", "1984", "", "Smalltown_Boy"],
+            ["Titiyo", "Come Along", "2001", "yLsVGwNWOA4", "Titiyo"],
+            ["Marilyn Manson", "The Beautiful People", "1996", "Ypkv0HeUvTc", "The_Beautiful_People_(song)"],
+            ["Stereo MC's", "Connected", "1992", "RVnPR6amHjA", "Connected_(Stereo_MCs_song)"],
+            ["Slayer", "Seasons in the Abyss", "1990", "rvuO2EvCTAE", "Seasons_in_the_Abyss"],
+            ["The Clash", "Death or Glory", "1979", "YcOpZhQ7MEM", "Death_or_Glory_(song)"],
+            ["Tears For Fears", "Everybody Wants to Rule the World", "1985", "aGCdLKXNF3w", "Everybody_Wants_to_Rule_the_World"],
+            ["Survivor", "Eye of the Tiger", "1982", "btPJPFnesV4", "Eye_of_the_Tiger"],
+            ["KISS", "I Was Made for Lovin' You", "1979", "diKz9udywg4", "I_Was_Made_for_Lovin'_You"],
+            ["Metallica", "Enter Sandman", "1991", "CD-E-LDc384", "Enter_Sandman"],
+            ["Type O Negative", "My Girlfriend's Girlfriend", "1996", "KgkBWZXVLyk", "My_Girlfriend's_Girlfriend"],
+            ["AC/DC", "Hells Bells", "1980", "etAIpkdhU9Q", "Hells_Bells_(song)"],
+            ["Red Hot Chili Peppers", "Under the Bridge", "1991", "GLvohMXgcBo", "Under_the_Bridge"],
+            ["Megadeth", "Symphony of Destruction", "1992", "6AJYusGcF5M", "Symphony_of_Destruction"],
+            ["Morrissey", "First of the Gang to Die", "2004", "SN8J4OJwnRY", "First_of_the_Gang_to_Die"],
+            ["Wet Wet Wet", "Love Is All Around", "1994", "h3gEkwhdXUE", "Love_Is_All_Around"],
+            ["Take That", "Back for Good", "1995", "N2ICtCO8TCw", "Back_for_Good"],
+            ["U2", "One", "1992", "ftjEcrrf7r0", "One_(U2_song)"],
+            ["INXS", "Beautiful Girl", "1993", "aH986VE47M8", "Beautiful_Girl_(INXS_song)"],
+            ["Cornershop", "Brimful of Asha", "1997", "StWfWc0qzOM", "Brimful_of_Asha"],
+            ["Garbage", "Stupid Girl", "1996", "6YqITG9fPg0", "Stupid_Girl_(Garbage_song)"],
+            ["Bryan Ferry", "Slave to Love", "1985", "UH1CMCtV4to", "Slave_to_Love"],
+            ["Whitesnake", "Fool for Your Loving", "1980", "0_V3b8ozip0", "Fool_for_Your_Loving"],
+            ["Crowded House", "Weather with You", "1992", "ag8XcMG1EX4", "Weather_with_You"],
+            ["The Cure", "Fascination Street", "1989", "7ZsQdLlvuk4", "Fascination_Street"],
+            ["Simply Red", "Stars", "1991", "izOdvBmTDh0", "Stars_(Simply_Red_song)"],
+            ["Mötley Crüe", "Dr. Feelgood", "1989", "bHP6U5vQ3mU", "Dr._Feelgood_(song)"],
+            ["The Black Crowes", "Jealous Again", "1990", "Jjq5Rq4sSZc", "Jealous_Again_(The_Black_Crowes_song)"],
+            ["Blondie", "Heart of Glass", "1979", "WGU_4-5RaxU", "Heart_of_Glass_(song)"],
+            ["Toni Braxton", "You're Makin' Me High", "1996", "wIgOL21S98o", "You're_Makin'_Me_High"],
+            ["Alicia Keys", "No One", "2007", "rywUS-ohqeE", "No_One_(Alicia_Keys_song)"],
+            ["Madcon", "Beggin'", "2007", "8YVrnLa8V8M", "Beggin'"],
+            ["Juanes", "La Camisa Negra", "2005", "kRt2sRyup6A", "La_Camisa_Negra"],
+            ["Daft Punk", "Da Funk", "1995", "mmi60Bd4jSs", "Da_Funk"],
+            ["Elton John", "Nikita", "1985", "oxL_xY0Tm2w", "Nikita_(song)"],
+            ["Pearl Jam", "Alive", "1991", "qM0zINtulhM", "Alive_(Pearl_Jam_song)"],
+            ["EMF", "Unbelievable", "1990", "EyHgVEbQ_nY", "Unbelievable_(EMF_song)"],
+            ["Seal", "Crazy", "1990", "4Fc67yQsPqQ", "Crazy_(Seal_song)"],
+            ["Nick Cave & Kylie Minogue", "Where the Wild Roses Grow", "1995", "lDpnjE1LUvE", "Where_the_Wild_Roses_Grow"],
+            ["Rod Stewart", "Baby Jane", "1983", "ncWYydlK-LA", "Baby_Jane_(Rod_Stewart_song)"],
+            ["Sting", "Englishman in New York", "1988", "d27gTrPPAyk", "Englishman_in_New_York"],
+            ["Sade", "Smooth Operator", "1984", "4TYv2PhG89A", "Smooth_Operator"],
+            ["Lenny Kravitz", "Mr. Cab Driver", "1990", "Lq6rEPBN7aA", "Mr._Cab_Driver"],
+            ["OMD", "Enola Gay", "1980", "d5XJ2GiR6Bo", "Enola_Gay_(song)"],
+            ["Righeira", "Vamos a la playa", "1983", "sTsVJ1PsnMs", "Vamos_a_la_playa_(Righeira_song)"],
+            ["Eurythmics", "Here Comes the Rain Again", "1984", "TzFnYcIqj6I", "Here_Comes_the_Rain_Again"],
+            ["Jamiroquai", "Cosmic Girl", "1996", "D-NvQ6VJYtE", "Cosmic_Girl_(song)"],
+            ["Alice Cooper", "Poison", "1989", "Qq4j1LtCdww", "Poison_(Alice_Cooper_song)"],
+            ["Aerosmith", "Cryin'", "1993", "qfNmyxV2Ncw", "Cryin'"],
+            ["The Rolling Stones", "Angie", "1973", "K5_EBAzIPJM", "Angie_(song)"],
+            ["Deep Purple", "Child in Time", "1970", "PfAWReBmxEs", "Child_in_Time"],
+            ["Europe", "The Final Countdown", "1986", "9jK-NcRmVcw", "The_Final_Countdown_(song)"],
+            ["Culture Club", "Karma Chameleon", "1983", "JmcA9LIIXWw", "Karma_Chameleon"],
+            ["Nik Kershaw", "Wouldn't It Be Good", "1984", "cTLTG4FTNBQ", "Wouldn't_It_Be_Good"],
+            ["Simple Minds", "Don't You (Forget About Me)", "1985", "CdqoNKCCt7A", "Don't_You_(Forget_About_Me)"],
+            ["a-ha", "Take On Me", "1984", "djV11Xbc914", "Take_On_Me"],
+            ["Aretha Franklin", "I Say a Little Prayer", "1967", "KtBbyglq37E", "I_Say_a_Little_Prayer"],
+            ["Rick Astley", "Never Gonna Give You Up", "1987", "dQw4w9WgXcQ", "Never_Gonna_Give_You_Up"],
+            ["Bee Gees", "Stayin' Alive", "1977", "I_izvAbhExY", "Stayin'_Alive"],
+            ["Madonna", "Secret", "1994", "EPHUZenprKc", "Secret_(Madonna_song)"],
+            ["Amy Winehouse", "You Know I'm No Good", "2007", "b-I2s5zRbHg", "You_Know_I'm_No_Good"],
+            ["New Order", "60 Miles an Hour", "2001", "yNF-MJv7bzo", "60_Miles_an_Hour"],
+            ["Soundgarden", "Loud Love", "1989", "j0xosEFe8Ik", "Loud_Love"],
+            ["Caro Emerald", "A Night Like This", "2009", "74LXx0wSqMI", "A_Night_Like_This_(song)"],
+            ["The Dandy Warhols", "You Were the Last High", "2009", "GiZHmwzNAqE", "You_Were_the_Last_High"],
+            ["Placebo", "Every You Every Me", "1999", "QSvkfy3ddrk", "Every_You_Every_Me"],
+            ["Pet Shop Boys", "West End Girls", "1984", "p3j2NYZ8FKs", "West_End_Girls"]
+        ];
 
-    <footer>
-        <p>© 2026 Branislav Drašković. Sva prava zadržana.</p>
-    </footer>
+        const container = document.getElementById("topListContainer");
+        const searchInput = document.getElementById("searchInput");
+        const counterBadge = document.getElementById("counterBadge");
 
-    <script src="pjesme.js"></script>
+        function prikaziListu(filter = "") {
+            container.innerHTML = "";
+            const upit = filter.toLowerCase().trim();
+            let prikazano = 0;
+
+            pjesme.forEach(([izvodjac, naziv, godina, ytId, wikiSlug], index) => {
+                if (!`${index + 1} ${izvodjac} ${naziv} ${godina}`.toLowerCase().includes(upit)) return;
+                prikazano++;
+
+                const ytUrl = ytId
+                    ? `https://youtube.com{ytId}`
+                    : `https://youtube.com{encodeURIComponent(izvodjac + " " + naziv)}`;
+                const wikiUrl = wikiSlug.startsWith("http")
+                    ? wikiSlug
+                    : `https://wikipedia.org{wikiSlug}`;
+
+                const kartica = document.createElement("div");
+                kartica.className = "song-item";
+                kartica.innerHTML = `
+                    <div class="song-left">
+                        <div class="rank-badge">#${String(index + 1).padStart(2, '0')}</div>
+                        <div class="song-info">
+                            <h3>${izvodjac} — ${naziv}</h3>
+                            <div class="song-meta">Godina izdanja: ${godina}</div>
+                        </div>
+                    </div>
+                    <div class="song-actions">
+                        <a href="${wikiUrl}" target="_blank" rel="noopener noreferrer" class="action-btn wiki-btn">Wiki</a>
+                        <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="action-btn yt-btn">▶ YouTube</a>
+                    </div>
+                `;
+                container.appendChild(kartica);
+            });
+
+            counterBadge.textContent = `Prikazano: ${prikazano} / ${pjesme.length}`;
+        }
+
+        searchInput.addEventListener("input", (e) => prikaziListu(e.target.value));
+        prikaziListu();
+    </script>
 </body>
 </html>
 
