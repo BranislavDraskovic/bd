@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mojih Top 100 | Branislav Drašković</title>
+    <meta name="description" content="Lična rang-lista od 100 pjesama koje su obilježile različite epohe — sa YouTube spotovima i linkovima na Wikipediju.">
+    <link rel="alternate" hreflang="sr" href="https://branislavdraskovic.github.io/bd/top100.html">
+    <link rel="alternate" hreflang="en" href="https://branislavdraskovic.github.io/bd/en/top100.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Branislav Drašković</a>
+            <nav><ul>
+                <li><a href="biografija.html">Biografija</a></li><li><a href="blog.html">Blog</a></li><li><a href="muzika.html" class="active">Muzika</a></li><li><a href="sport.html">Sport</a></li><li><a href="life.html">Life</a></li><li><a href="zanimljivosti.html">Zanimljivosti</a></li>
+                <li><a href="en/top100.html" class="lang-switch" hreflang="en">EN</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <a href="muzika.html" class="back-link">← Nazad na rubriku Muzika</a><br>
+            <span class="page-tag">Top lista svih vremena</span>
+            <h1>Mojih Top 100</h1>
+            <p>Lična rang-lista od 100 pjesama koje su obilježile različite epohe — sa YouTube spotovima i linkovima na Wikipediju.</p>
+        </div>
+
+        <div class="controls">
+            <input id="search" type="search" placeholder="Traži izvođača ili pjesmu…" aria-label="Traži izvođača ili pjesmu…">
+            <select id="decade" aria-label="Decade"><option value="">Sve decenije</option></select>
+            <select id="sort" aria-label="Sort">
+                <option value="position">Po poziciji</option><option value="year-asc">Godina ↑</option>
+                <option value="year-desc">Godina ↓</option><option value="artist">Izvođač A–Š</option>
+            </select>
+            <span id="count" class="count"></span>
+        </div>
+        <div id="list" class="song-grid" aria-live="polite"></div>
+    </main>
+
+    <footer><p>© 2026 Branislav Drašković. Sva prava zadržana.</p></footer>
+
+    <div id="modal" class="modal" hidden>
+        <div class="modal-box">
+            <button id="close" class="close" aria-label="Close">✕</button>
+            <h2 id="modal-title"></h2>
+            <div class="video"><iframe id="player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe></div>
+        </div>
+    </div>
+    <script src="data/songs.js"></script>
+    <script src="top100.js"></script>
+</body>
+</html>
