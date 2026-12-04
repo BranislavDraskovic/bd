@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naslov članka | Branislav Drašković</title>
+    <meta name="description" content="Podnaslov, kratak uvod u temu.">
+    <link rel="alternate" hreflang="sr" href="https://branislavdraskovic.github.io/bd/clanak-sablon.html">
+    <link rel="alternate" hreflang="en" href="https://branislavdraskovic.github.io/bd/en/article-template.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Branislav Drašković</a>
+            <nav><ul>
+                <li><a href="biografija.html">Biografija</a></li><li><a href="blog.html">Blog</a></li><li><a href="muzika.html">Muzika</a></li><li><a href="sport.html">Sport</a></li><li><a href="life.html">Life</a></li><li><a href="zanimljivosti.html">Zanimljivosti</a></li>
+                <li><a href="en/article-template.html" class="lang-switch" hreflang="en">EN</a></li>
+            </ul></nav>
+        </div>
+    </header>
+
+    <main>
+        <article class="article-container">
+            <a href="blog.html" class="back-link">← Nazad na rubriku</a>
+            <div class="article-header">
+                <span class="page-tag">Rubrika</span>
+                <h1>Naslov članka</h1>
+                <p class="article-subtitle">Podnaslov, kratak uvod u temu.</p>
+                <div class="card-meta" style="margin-top:1rem">Januar 2027</div>
+            </div>
+            <div class="article-body">
+                <p>[Tekst članka. Svaki pasus je jedan &lt;p&gt;.]</p>
+                <h2>Međunaslov</h2>
+                <p>…</p>
+                <blockquote>Citat ili ključna misao članka.</blockquote>
+                <!-- Slika: <img class="article-image" src="slike/naziv.jpg" alt="Opis"><p class="image-caption">Opis slike</p> -->
+            </div>
+        </article>
+    </main>
+
+    <footer><p>© 2026 Branislav Drašković. Sva prava zadržana.</p></footer>
+</body>
+</html>
