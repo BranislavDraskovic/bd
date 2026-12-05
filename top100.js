@@ -15,11 +15,11 @@ const decadeOf = function(y) { return Math.floor(y / 10) * 10; };
 const esc = function(s) {
   return String(s).replace(/[&<>"]/g, function(c) {
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
-  }).split(String.fromCharCode(39)).join('&apos;');
+  }).split(String.fromCharCode(39)).join(' ');
 };
 
-const YT_BASE = 'https://www.youtube.com';
-const IMG_BASE = 'https://ytimg.com';
+const YT_SITE = 'https://' + 'www.youtube.com';
+const YT_IMG = 'https://' + 'https://ytimg.com';
 
 const ytDirectLink = document.createElement('a');
 ytDirectLink.target = '_blank';
@@ -49,10 +49,10 @@ function render() {
 }
 
 function card(s) {
-  const yt = YT_BASE + '/results?search_query=' + encodeURIComponent(s.artist + ' ' + s.title);
+  const yt = YT_SITE + '/results?search_query=' + encodeURIComponent(s.artist + ' ' + s.title);
   const thumb = s.youtubeId
     ? '<button class="thumb" data-id="' + s.youtubeId + '" data-title="' + esc(s.artist + ' – ' + s.title) + '"' +
-      ' style="background-image:url(' + IMG_BASE + '/vi/' + s.youtubeId + '/mqdefault.jpg)" aria-label="' + T.play + ': ' + esc(s.title) + '">' +
+      ' style="background-image:url(' + YT_IMG + '/vi/' + s.youtubeId + '/mqdefault.jpg)" aria-label="' + T.play + ': ' + esc(s.title) + '">' +
       '<span class="pos">' + s.position + '</span><span class="play">▶</span></button>'
     : '<a class="thumb none" href="' + yt + '" target="_blank" rel="noopener"><span class="pos">' + s.position + '</span>' + T.yt + '</a>';
   return '<article class="song">' + thumb + '<div class="info">' +
@@ -65,8 +65,8 @@ listEl.addEventListener('click', function(e) {
   const b = e.target.closest('.thumb[data-id]');
   if (!b) return;
   modalTitle.textContent = b.dataset.title;
-  player.src = YT_BASE + '/embed/' + b.dataset.id + '?autoplay=1';
-  ytDirectLink.href = YT_BASE + '/watch?v=' + b.dataset.id;
+  player.src = YT_SITE + '/embed/' + b.dataset.id + '?autoplay=1';
+  ytDirectLink.href = YT_SITE + '/watch?v=' + b.dataset.id;
   modal.hidden = false;
 });
 const closeModal = function() { modal.hidden = true; player.src = ''; };
