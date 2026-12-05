@@ -41,12 +41,29 @@ function card(s) {
       ${s.comment ? `<a href="${s.comment}" target="_blank" rel="noopener">${T.comment}</a>` : ''}</div></div></article>`;
 }
 
+
+// Ubrzanje: spoji se na YouTube čim korisnik pređe mišem ili dotakne karticu
+let warmed = false;
+function warmUp() {
+  if (warmed) return; warmed = true;
+  ['https://www.youtube.com', 'https://i.ytimg.com', 'https://www.google.com'].forEach(h => {
+    const l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; document.head.appendChild(l);
+  });
+}
+listEl.addEventListener('pointerover', e => { if (e.target.closest('.thumb')) warmUp(); }, { passive: true });
+listEl.addEventListener('touchstart', warmUp, { passive: true });
+
 listEl.addEventListener('click', e => {
   const b = e.target.closest('.thumb[data-id]');
   if (!b) return;
   modalTitle.textContent = b.dataset.title;
   const id = b.dataset.id;
   const origin = location.protocol.startsWith('http') ? '&origin=' + encodeURIComponent(location.origin) : '';
+  const box = player.parentElement;                        // postavi sličicu kao "poster"
+  box.style.background = `#000 url(https://i.ytimg.com/vi/${id}/hqdefault.jpg) center/cover no-repeat`;
+  player.style.opacity = 0;
+  player.onload = () => { player.style.opacity = 1; };
+  player.style.transition = 'opacity .25s';
   player.referrerPolicy = 'strict-origin-when-cross-origin';
   player.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1${origin}`;
   if (ytLink) {                       // postoji samo u novijem HTML-u
@@ -55,7 +72,7 @@ listEl.addEventListener('click', e => {
   }
   modal.hidden = false;
 });
-const closeModal = () => { modal.hidden = true; player.src = ''; };
+const closeModal = () => { modal.hidden = true; player.onload = null; player.src = ''; };
 $('close').addEventListener('click', closeModal);
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
