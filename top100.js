@@ -13,9 +13,9 @@ const listEl = $('list'), searchEl = $('search'), decadeEl = $('decade'), sortEl
       countEl = $('count'), modal = $('modal'), player = $('player'), modalTitle = $('modal-title');
 const decadeOf = function(y) { return Math.floor(y / 10) * 10; };
 const esc = function(s) {
-  return String(s).replace(/[&<>"']/g, function(c) {
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-  });
+  return String(s).replace(/[&<>"]/g, function(c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  }).replace(/'/g, '&#39;');
 };
 
 const ytDirectLink = document.createElement('a');
