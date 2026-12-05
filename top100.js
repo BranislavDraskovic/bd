@@ -47,9 +47,12 @@ listEl.addEventListener('click', e => {
   modalTitle.textContent = b.dataset.title;
   const id = b.dataset.id;
   const origin = location.protocol.startsWith('http') ? '&origin=' + encodeURIComponent(location.origin) : '';
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
   player.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1${origin}`;
-  ytLink.href = `https://www.youtube.com/watch?v=${id}`;
-  ytLink.textContent = T.openyt;
+  if (ytLink) {                       // postoji samo u novijem HTML-u
+    ytLink.href = `https://www.youtube.com/watch?v=${id}`;
+    ytLink.textContent = T.openyt;
+  }
   modal.hidden = false;
 });
 const closeModal = () => { modal.hidden = true; player.src = ''; };
