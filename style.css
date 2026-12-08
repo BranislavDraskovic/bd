@@ -290,10 +290,21 @@ section:last-of-type {
     margin-bottom: 1rem;
     max-width: 780px;
 }
-
-/* Biografija */
+/* Biografija - široki prikaz */
 main:has(.bio-grid) {
-    max-width: 1200px;
+    max-width: 92%;
+}
+
+.bio-grid {
+    display: grid;
+    grid-template-columns: 3fr 320px;
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 3rem;
+}
+
+.bio-text {
+    max-width: 100%;
 }
 
 .bio-grid {
