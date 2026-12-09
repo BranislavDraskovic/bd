@@ -507,3 +507,24 @@ footer {
         font-size: 2.1rem;
     }
 }
+/* Širina Biografije na računaru i telefonu */
+main.bio-page {
+    max-width: 1320px;
+    width: 85%;
+}
+
+main.bio-page .bio-grid {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 3.5rem;
+}
+
+@media (max-width: 768px) {
+    main.bio-page {
+        width: 100%;
+    }
+
+    main.bio-page .bio-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
