@@ -81,37 +81,6 @@ main {
     flex: 1;
 }
 
-/* Zaglavlje podstranica */
-.page-header {
-    padding: 4rem 0 2.5rem;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 3rem;
-}
-
-.page-tag {
-    display: inline-block;
-    background-color: var(--accent-light);
-    color: var(--accent);
-    font-size: 0.82rem;
-    font-weight: 600;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    margin-bottom: 1rem;
-}
-
-.page-header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.8rem;
-    line-height: 1.2;
-    margin-bottom: 0.75rem;
-}
-
-.page-header p {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    max-width: 680px;
-}
-
 /* Hero sekcija sa profilnom slikom */
 .hero {
     padding: 5rem 0 4.5rem;
@@ -158,13 +127,6 @@ main {
     width: 100%;
     height: 100%;
     object-fit: cover;
-}
-
-.profile-initials {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.5rem;
-    font-weight: 700;
-    color: var(--accent);
 }
 
 .btn {
@@ -291,11 +253,47 @@ section:last-of-type {
     max-width: 780px;
 }
 
-/* Biografija */
+/* Zaglavlje podstranica */
+.page-header {
+    padding: 4rem 0 2.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+}
+
+.page-tag {
+    display: inline-block;
+    background-color: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+}
+
+.page-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+}
+
+.page-header p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 680px;
+}
+
+/* Biografija i dvokolonski raspored */
+main.bio-page {
+    max-width: 1320px;
+    width: 85%;
+}
+
 .bio-grid {
     display: grid;
-    grid-template-columns: 2.5fr 1fr;
-    gap: 3rem;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 3.5rem;
     align-items: start;
     margin-bottom: 3rem;
 }
@@ -387,7 +385,7 @@ section:last-of-type {
     color: var(--accent);
 }
 
-/* Šablon samog članka (Article Single View) */
+/* Članci (Sport, Blog, Life) */
 .article-container {
     max-width: 740px;
     margin: 0 auto;
@@ -499,32 +497,16 @@ footer {
         padding: 3rem 0;
     }
 
-    .bio-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .page-header h1, .article-header h1 {
-        font-size: 2.1rem;
-    }
-}
-/* Širina Biografije na računaru i telefonu */
-main.bio-page {
-    max-width: 1320px;
-    width: 85%;
-}
-
-main.bio-page .bio-grid {
-    grid-template-columns: minmax(0, 1fr) 360px;
-    gap: 3.5rem;
-}
-
-@media (max-width: 768px) {
     main.bio-page {
         width: 100%;
     }
 
-    main.bio-page .bio-grid {
+    .bio-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
+    }
+
+    .page-header h1, .article-header h1 {
+        font-size: 2.1rem;
     }
 }
