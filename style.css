@@ -483,6 +483,13 @@ footer {
     .nav-container {
         flex-direction: column;
         gap: 1rem;
+            main {
+        width: 100% !important;
+    }
+
+    .bio-grid {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
     }
 
     nav ul {
